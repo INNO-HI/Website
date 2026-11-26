@@ -46,8 +46,8 @@ export function Footer() {
           <div className="space-y-1.5 text-[12px] sm:text-[14px] text-[#8B95A1] leading-relaxed">
             <p>
               {lang === 'ko'
-                ? '주식회사 이노하이 · 대표자: 김민수, 한민우 · 사업자등록번호: 758-86-03814'
-                : 'INNO-HI Inc. · CEO: Minsu Kim, Minwoo Han · BRN: 758-86-03814'}
+                ? '주식회사 이노하이 · 대표자: 한민우 · 사업자등록번호: 758-86-03814'
+                : 'INNO-HI Inc. · CEO: Minwoo Han · BRN: 758-86-03814'}
             </p>
             <p>
               {lang === 'ko'
