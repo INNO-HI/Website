@@ -798,6 +798,42 @@ label.stepl{grid-column:1/-1}
  #proj .bar select.f{flex:1 1 calc(50% - 4px);min-width:0}
  #proj .bar .search{flex:1 1 100%;min-width:0}
 }
+/* ===== meeting notes ===== */
+.qmin{border:0;background:#f2f4f6;color:#4e5968;border-radius:11px;padding:10px 13px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.qmin:hover{background:#e5e8eb;color:#191f28}
+.mn .card{width:min(980px,100%);max-height:calc(100vh - 40px);display:flex;flex-direction:column;border-radius:24px}
+.mn .mh{display:flex;align-items:flex-start;justify-content:space-between;padding:22px 24px 14px}
+.mn .mh b{display:block;font-size:19px;color:#191f28;letter-spacing:-.02em}
+.mn .mh small{font-size:13px;color:#8b95a1}
+.mn .mh .x{border:0;background:#f2f4f6;width:36px;height:36px;border-radius:12px;font-size:15px;cursor:pointer;color:#4e5968}
+.mn .mb{display:grid;grid-template-columns:1fr 1.15fr;gap:16px;padding:0 24px;min-height:0;flex:1}
+.mn .mcol{display:flex;flex-direction:column;gap:8px;min-height:0}
+.mn #mnName{border:0;background:#f2f4f6;border-radius:12px;padding:11px 13px;font:inherit;font-size:14px;font-weight:600}
+.mdrop{position:relative;flex:1;display:flex;flex-direction:column;border-radius:16px;background:#f7f8fa;box-shadow:inset 0 0 0 1px #eceef1;transition:box-shadow .15s,background .15s}
+.mdrop.drag{background:#eef5ff;box-shadow:inset 0 0 0 2px #3182f6}
+.mdrop textarea{flex:1;min-height:340px;border:0;background:transparent;resize:none;padding:14px;font:inherit;font-size:13.5px;line-height:1.7;outline:none;color:#191f28}
+.mfile{align-self:flex-start;margin:0 10px 10px;background:#fff;border-radius:10px;padding:7px 11px;font-size:12.5px;font-weight:700;color:#3182f6;cursor:pointer;box-shadow:0 0 0 1px #e5e8eb}
+.mlh{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;color:#4e5968;height:42px}
+.mlh .link{border:0;background:none;color:#3182f6;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.mlist{list-style:none;margin:0;padding:3px;overflow:auto;flex:1;max-height:400px;display:flex;flex-direction:column;gap:6px}
+.mlist li{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:14px;background:#fff;box-shadow:0 0 0 1px #eceef1;opacity:.55;transition:opacity .15s,box-shadow .15s}
+.mlist li.on{opacity:1;box-shadow:0 0 0 1.5px #191f28}
+.mlist li.none{opacity:1;display:block;color:#8b95a1;font-size:13px;line-height:1.7;background:#f7f8fa;box-shadow:none;padding:18px}
+.mlist li.none small{color:#b0b8c1}
+.mlist input[type=checkbox]{width:18px;height:18px;margin-top:6px;accent-color:#191f28;flex:none}
+.mlist .mc{flex:1;min-width:0}
+.mlist .mt{width:100%;border:0;background:transparent;font:inherit;font-size:14px;font-weight:600;color:#191f28;padding:4px 0;outline:none;border-bottom:1px dashed transparent}
+.mlist .mt:focus{border-bottom-color:#b0b8c1}
+.mlist .mm{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:4px}
+.mlist .mm button{border:0;border-radius:999px;padding:4px 10px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;background:#f2f4f6;color:#4e5968}
+.mlist .msv{background:color-mix(in srgb,var(--vc) 14%,#fff)!important;color:var(--vc)!important}
+.mlist .mwho{border:0;background:#f2f4f6;border-radius:999px;padding:4px 10px;font:inherit;font-size:12px;width:92px;outline:none}
+.mlist em{font-style:normal;font-size:11.5px;color:#b0b8c1}
+.mn .mf{display:flex;align-items:center;gap:8px;padding:16px 24px 20px}
+.mn .mtip{flex:1;font-size:12px;color:#8b95a1}
+.mn .btn.dark{background:#191f28;color:#fff;border:0}
+.mn .btn.dark:disabled{opacity:.35}
+@media(max-width:760px){.mn .mb{grid-template-columns:1fr;overflow:auto}.mdrop textarea{min-height:170px}.mn .mtip{display:none}.qmin{order:3;flex:1 1 100%}}
 </style>
 </head>
 <body>
@@ -825,7 +861,7 @@ label.stepl{grid-column:1/-1}
    <div class="t"><small id="pcat"></small><h1 id="ptitle"></h1><div class="pmeta"><label><span>담당자</span><input id="mOwner" placeholder="이름 입력" autocomplete="off" maxlength="40"></label><label><span>서버 위치</span><input id="mServer" placeholder="예: AWS 서울, 사내 IDC" autocomplete="off" maxlength="80"></label></div></div>
    <button class="btn" id="add" type="button" title="단축키 N">+ 이슈 등록 <kbd style="background:transparent;color:#dce8ff;border-color:#8fb8ff">N</kbd></button>
   </div>
-  <form class="qadd" id="qadd" autocomplete="off"><span class="qplus" aria-hidden="true">+</span><input id="qtitle" placeholder="새 이슈 제목을 쓰고 Enter (자세히 쓰려면 Shift+Enter)" aria-label="빠른 이슈 등록" maxlength="200"><div class="qsev" id="qsev" role="radiogroup" aria-label="심각도"><button type="button" data-v="높음">높음</button><button type="button" data-v="보통" aria-pressed="true">보통</button><button type="button" data-v="낮음">낮음</button></div><button class="qgo" type="submit">등록</button></form>
+  <form class="qadd" id="qadd" autocomplete="off"><span class="qplus" aria-hidden="true">+</span><input id="qtitle" placeholder="새 이슈 제목을 쓰고 Enter (자세히 쓰려면 Shift+Enter)" aria-label="빠른 이슈 등록" maxlength="200"><div class="qsev" id="qsev" role="radiogroup" aria-label="심각도"><button type="button" data-v="높음">높음</button><button type="button" data-v="보통" aria-pressed="true">보통</button><button type="button" data-v="낮음">낮음</button></div><button class="qgo" type="submit">등록</button><button class="qmin" id="qmin" type="button" title="회의록을 붙여넣어 이슈 여러 개를 한 번에 등록">회의록으로 등록</button></form>
   <div class="kpis" id="kpis"></div>
   <div class="bar">
    <div class="pills" id="stf" role="group" aria-label="상태"></div>
@@ -1206,6 +1242,52 @@ $('drawer').addEventListener('keydown',e=>{if(e.altKey&&(e.key==='ArrowUp'||e.ke
 /* link copy */
 $('link1').addEventListener('click',async()=>{if(!editing)return;const u=location.href.split('#')[0]+'#p-'+editing.project+'~'+editing.id;toast(await copyText(u)?'이슈 링크를 복사했습니다. 붙여 넣으면 이 이슈가 바로 열려요.':'복사하지 못했습니다.')});
 function drawerExtras(it){syncSeg();drawEnvChips();drawWhos();drawDup();drawAct(it);drawNav(it)}
+/* ===== meeting notes → issues ===== */
+const MN={act:/실패|보임|안\s?보|빈\s?화면|않|누락|틀림|틀려|이상|문제|하기$|히기$|이기$|바꾸|늘리|줄이|정리|만들|수정|버그|오류|에러|안\s?됨|안\s?돼|안\s?되|깨짐|깨져|느림|느려|멈춤|튕|개선|추가|변경|확인|필요|요청|반영|해야|할\s?것|이슈|TODO|todo|fix|bug/i,
+ skip:/^((참석|참여|작성)자?|일시|날짜|장소|시간|회의\s?명|안건|다음\s?회의|agenda|attendees|date)\s*[:：]|^다음\s?회의/i,
+ hi:/긴급|치명|크리티컬|critical|최우선|blocker|!!|높음|시급/i,lo:/사소|낮음|나중|여유|minor|추후/i,imp:/개선|넓히|줄이|늘리|바꾸|여백|정렬|디자인|추가|요청|제안|변경|기능|UX|UI|문구/i};
+const mnParse=txt=>{const known=new Set();PJ.forEach(p=>{const o=mt(p.k).owner;if(o)known.add(o)});items.forEach(i=>i.who&&known.add(i.who));
+ const out=[];String(txt||'').split(/\r?\n/).forEach(raw=>{let l=raw.trim();if(!l)return;if(/^#{1,6}\s/.test(l)||MN.skip.test(l))return;
+  const box=/^[-*•·▪◦]?\s*\[( |x|X)\]/.exec(l),done=box&&/x/i.test(box[1]);
+  l=l.replace(/^[-*•·▪◦→>]+\s*/,'').replace(/^\[( |x|X)\]\s*/,'').replace(/^[☐☑✅✔︎□■]\s*/,'').replace(/^\(?\d{1,2}[.)]\s+/,'').trim();
+  if(l.length<4||/[:：]$/.test(l))return;
+  let who='';const m=l.match(/@([\p{L}\w]{2,10})/u)||l.match(/(?:담당|담당자|->|→)\s*[:：]?\s*([\p{L}]{2,5})\s*\)?$/u)||l.match(/\(([\p{L}]{2,5})\)\s*$/u);
+  if(m){who=m[1];l=l.replace(m[0],'').trim()}else{for(const k of known)if(l.includes(k)){who=k;break}}
+  l=l.replace(/^(긴급|치명|높음|보통|낮음|사소|중요|버그|개선)\s*[:：]\s*/,'').replace(/\s*[\[(]?(긴급|치명적?|시급|최우선|사소|높음|낮음)[\])]?\s*$/,'').replace(/\s*[,/]\s*$/,'').trim();if(l.length<3)return;
+  out.push({on:!done&&MN.act.test(raw),title:l.slice(0,200),sev:MN.hi.test(raw)?'높음':MN.lo.test(raw)?'낮음':'보통',type:MN.imp.test(raw)&&!/버그|오류|에러|오타|안\s?됨|깨|실패/.test(raw)?'개선':'버그',who,raw:raw.trim(),done})});
+ return out};
+function openMinutes(){if(document.querySelector('.mn'))return;const today=new Date().toLocaleDateString('ko-KR',{month:'numeric',day:'numeric'});
+ const el=document.createElement('div');el.className='ob mn';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','회의록으로 이슈 등록');
+ el.innerHTML=`<div class="card"><div class="mh"><div><b>회의록으로 이슈 등록</b><small>${esc(PJM[sel].name)} · 줄마다 이슈 후보로 나눠 드려요</small></div><button type="button" class="x" data-x aria-label="닫기">✕</button></div>
+ <div class="mb"><div class="mcol"><input class="i" id="mnName" value="${esc(today)} 회의" aria-label="회의 이름" maxlength="60"><div class="mdrop" id="mnDrop"><textarea id="mnText" placeholder="회의록을 그대로 붙여 넣으세요.\n\n예)\n- 로그인 후 홈이 빈 화면으로 보임 @이준학 긴급\n- 알림 문구 오타 수정\n- [ ] 다크모드 대비 개선 (김민수)\n\n.txt / .md 파일을 여기로 끌어다 놓아도 돼요."></textarea><label class="mfile">파일 올리기<input type="file" id="mnFile" accept=".txt,.md,.markdown,text/plain,text/markdown" hidden></label></div></div>
+ <div class="mcol"><div class="mlh"><span id="mnCnt">이슈 후보 0개</span><button type="button" class="link" id="mnAll">모두 선택</button></div><ol class="mlist" id="mnList"><li class="none">왼쪽에 회의록을 붙여 넣으면 여기에 이슈 후보가 나타나요.<br><small>"수정·오류·개선·필요" 같은 말이 있는 줄은 자동으로 체크돼요. 긴급/치명은 높음, 사소/나중은 낮음.</small></li></ol></div></div>
+ <div class="mf"><span class="mtip">각 이슈의 재현 절차에 회의 이름과 원문이 함께 남아요.</span><button type="button" class="btn ghost" data-x>취소</button><button type="button" class="btn dark" id="mnGo" disabled>등록</button></div></div>`;
+ document.body.appendChild(el);let rows=[];const L=el.querySelector('#mnList'),T=el.querySelector('#mnText');
+ const count=()=>{const n=rows.filter(r=>r.on).length;el.querySelector('#mnCnt').textContent=`이슈 후보 ${rows.length}개 · 선택 ${n}개`;const g=el.querySelector('#mnGo');g.disabled=!n;g.textContent=n?`${n}개 등록`:'등록';el.querySelector('#mnAll').textContent=rows.length&&rows.every(r=>r.on)?'모두 해제':'모두 선택'};
+ const render=()=>{if(!rows.length){L.innerHTML=`<li class="none">${T.value.trim()?'이슈로 만들 만한 줄을 찾지 못했어요. 한 줄에 하나씩 적어 주세요.':'왼쪽에 회의록을 붙여 넣으면 여기에 이슈 후보가 나타나요.'}</li>`;count();return}
+  L.innerHTML=rows.map((r,i)=>`<li class="${r.on?'on':''}" data-i="${i}"><input type="checkbox" ${r.on?'checked':''} aria-label="선택"><div class="mc"><input class="mt" value="${esc(r.title)}" aria-label="제목"><div class="mm"><button type="button" class="msv" data-sev style="--vc:${SV[r.sev]}">${r.sev}</button><button type="button" class="mty" data-type>${r.type}</button><input class="mwho" value="${esc(r.who)}" placeholder="담당자" list="whos" aria-label="담당자">${r.done?'<em>완료 표시된 줄</em>':''}</div></div></li>`).join('');count()};
+ let tm;const parse=()=>{clearTimeout(tm);tm=setTimeout(()=>{const prev=Object.fromEntries(rows.map(r=>[r.raw,r]));rows=mnParse(T.value).map(r=>prev[r.raw]?{...r,...prev[r.raw]}:r);render()},120)};
+ T.addEventListener('input',parse);
+ const readFile=f=>{if(!f)return;if(f.size>500000){toast('파일이 너무 커요 (500KB까지).');return}f.text().then(t=>{T.value=t;parse()})};
+ el.querySelector('#mnFile').addEventListener('change',e=>readFile(e.target.files[0]));
+ const D=el.querySelector('#mnDrop');D.addEventListener('dragover',e=>{e.preventDefault();D.classList.add('drag')});D.addEventListener('dragleave',()=>D.classList.remove('drag'));D.addEventListener('drop',e=>{e.preventDefault();D.classList.remove('drag');readFile(e.dataTransfer.files[0])});
+ L.addEventListener('input',e=>{const li=e.target.closest('[data-i]');if(!li)return;const r=rows[li.dataset.i];if(e.target.classList.contains('mt'))r.title=e.target.value;if(e.target.classList.contains('mwho'))r.who=e.target.value});
+ L.addEventListener('change',e=>{const li=e.target.closest('[data-i]');if(li&&e.target.type==='checkbox'){rows[li.dataset.i].on=e.target.checked;li.classList.toggle('on',e.target.checked);count()}});
+ L.addEventListener('click',e=>{const li=e.target.closest('[data-i]');if(!li)return;const r=rows[li.dataset.i];
+  if(e.target.closest('[data-sev]')){const o=['높음','보통','낮음'];r.sev=o[(o.indexOf(r.sev)+1)%3];const b=e.target.closest('[data-sev]');b.textContent=r.sev;b.style.setProperty('--vc',SV[r.sev])}
+  else if(e.target.closest('[data-type]')){const o=['버그','개선','테스트 케이스'];r.type=o[(o.indexOf(r.type)+1)%3];e.target.closest('[data-type]').textContent=r.type}});
+ el.querySelector('#mnAll').addEventListener('click',()=>{const v=!rows.every(r=>r.on);rows.forEach(r=>r.on=v);render()});
+ const close=()=>{if(T.value.trim()&&!el.dataset.ok&&!confirm('붙여 넣은 회의록을 닫을까요?'))return;el.remove();document.removeEventListener('keydown',esck,true)};
+ const esck=e=>{if(e.key==='Escape'){e.stopPropagation();e.preventDefault();close()}};document.addEventListener('keydown',esck,true);
+ el.addEventListener('click',e=>{if(e.target===el||e.target.closest('[data-x]'))close()});
+ el.querySelector('#mnGo').addEventListener('click',async()=>{const pick=rows.filter(r=>r.on&&r.title.trim());if(!pick.length)return;const g=el.querySelector('#mnGo');g.disabled=true;
+  const name=el.querySelector('#mnName').value.trim()||'회의';const last=store.get('iqa-last')||{};let ok=0;const ids=[];
+  for(const[k,r]of pick.entries()){g.textContent=`등록 중… ${k+1}/${pick.length}`;const now=Date.now()+k;const it={id:(crypto.randomUUID?crypto.randomUUID():String(now)+Math.random().toString(36).slice(2)),title:r.title.trim(),project:sel,type:r.type,status:'대기',sev:r.sev,env:last.env||'',who:r.who.trim(),steps:`회의록: ${name}\n원문: ${r.raw}`,created:now,updated:now,by:me||'',log:[{t:now,c:1,s:'대기'}],src:'minutes'};
+   if(await persist(it,true)){ok++;ids.push(it.id)}}
+  el.dataset.ok=1;el.remove();document.removeEventListener('keydown',esck,true);
+  toast(ok===pick.length?`회의록에서 이슈 ${ok}개를 등록했습니다.`:`${pick.length}개 중 ${ok}개만 등록했습니다.`,ok?'되돌리기':'',async()=>{for(const id of ids){const it=items.find(i=>i.id===id);if(!it)continue;items=items.filter(i=>i.id!==id);if(db)try{await db.collection('items').doc(id).delete()}catch{}}if(!db)store.set('qa.items',items);draw();toast('되돌렸습니다.')})});
+ setTimeout(()=>T.focus(),50)}
+$('qmin').addEventListener('click',openMinutes);
 /* ===== hero words, spotlight, onboarding ===== */
 (()=>{const h=document.querySelector('.hwrap h1');if(h){const ws=h.textContent.trim().split(' ');h.innerHTML=ws.map((w,i)=>`<span class="w" style="--w:${i}">${w}${i<ws.length-1?' ':''}</span>`).join('');document.querySelector('.hwrap').classList.add('hero-in')}})();
 $('folders').addEventListener('pointermove',e=>{const t=e.target.closest('.bt');if(!t)return;const r=t.getBoundingClientRect();t.style.setProperty('--mx',(e.clientX-r.left)+'px');t.style.setProperty('--my',(e.clientY-r.top)+'px')});
