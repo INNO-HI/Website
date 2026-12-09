@@ -543,13 +543,89 @@ kbd{font:600 11px/1 Pretendard,system-ui,sans-serif;border:1px solid #dfe3e8;bor
 .hwrap>h1,.hwrap>.hp{text-align:center;margin-left:auto;margin-right:auto}
 .bcat{box-shadow:0 1px 2px rgba(17,24,39,.04),0 12px 32px -14px color-mix(in srgb,var(--cc) 22%,rgba(17,24,39,.18))}
 #qaout{position:fixed;top:16px;right:20px;z-index:20;font-size:12.5px;font-weight:600;color:#6b7684;text-decoration:none;padding:6px 12px;border-radius:999px;background:rgba(17,24,39,.05)}#qaout:hover{background:#191f28;color:#fff}#qaout[hidden]{display:none}
+/* ===== trendy home motion ===== */
+#home{position:relative;isolation:isolate}
+#home::before{content:"";position:fixed;left:-10%;right:-10%;top:-12%;height:72vh;z-index:-1;pointer-events:none;background:radial-gradient(34% 46% at 16% 22%,rgba(240,138,28,.16),transparent 70%),radial-gradient(30% 40% at 50% 6%,rgba(0,132,63,.11),transparent 70%),radial-gradient(34% 46% at 86% 20%,rgba(47,116,230,.15),transparent 70%);filter:blur(24px);animation:aurora 16s ease-in-out infinite alternate}
+@keyframes aurora{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(2.5%,-2%,0) scale(1.06)}100%{transform:translate3d(-2.5%,1.5%,0) scale(1.02)}}
+.hwrap h1 .w{display:inline-block;white-space:pre}
+.hero-in h1 .w{animation:wordIn .9s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--w)*.08s)}
+.hero-in .hp{animation:wordIn .9s cubic-bezier(.16,1,.3,1) .32s both}
+@keyframes wordIn{from{opacity:0;transform:translateY(.5em);filter:blur(10px)}to{opacity:1;transform:none;filter:blur(0)}}
+.folders.enter .bcat{animation:panelIn 1s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(.18s + var(--r)*.11s)}
+@keyframes panelIn{from{opacity:0;transform:translateY(32px) scale(.97);filter:blur(10px)}to{opacity:1;transform:none;filter:blur(0)}}
+.folders.enter .bt{animation:tileIn .85s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(.4s + var(--i)*.06s)}
+@keyframes tileIn{from{opacity:0;transform:translateY(18px) scale(.94);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}
+.folders.enter .bt .ba{animation:iconIn 1s cubic-bezier(.34,1.56,.64,1) both;animation-delay:calc(.62s + var(--i)*.06s)}
+@keyframes iconIn{from{opacity:0;transform:translateY(16px) rotate(-12deg) scale(.55)}to{opacity:1;transform:none}}
+.bt::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(200px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--c) 18%,transparent),transparent 70%)}
+.bt:hover::after{opacity:1}
+.bt{transition:transform .45s cubic-bezier(.16,1,.3,1),box-shadow .45s}
+.bt:hover{transform:translateY(-5px)}
+.bt:active{transform:translateY(-2px) scale(.985)}
+.bt .ba{transition:transform .55s cubic-bezier(.34,1.56,.64,1)}
+.bt:hover .ba{transform:translateY(-5px) rotate(-5deg) scale(1.07)}
+@media(prefers-reduced-motion:reduce){#home::before,.hero-in h1 .w,.hero-in .hp,.folders.enter .bcat,.folders.enter .bt,.folders.enter .bt .ba{animation:none}.bt,.bt .ba{transition:none}.bt:hover .ba{transform:none}}
+/* ===== top-right buttons ===== */
+#tb{position:fixed;top:16px;right:20px;z-index:20;display:flex;gap:6px}
+#tb a,#tb button{position:static;font:600 12.5px/1 Pretendard,system-ui,sans-serif;color:#4e5968;text-decoration:none;padding:8px 13px;border:0;border-radius:999px;background:rgba(255,255,255,.7);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 0 0 1px rgba(17,24,39,.06);cursor:pointer;transition:background .2s,color .2s}
+#tb a:hover,#tb button:hover{background:#191f28;color:#fff}
+#tb [hidden]{display:none}
+/* ===== onboarding ===== */
+.ob{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;background:rgba(17,24,39,.32);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);animation:obFade .35s ease both}
+.ob.out{animation:obFade .25s ease reverse both}
+@keyframes obFade{from{opacity:0}to{opacity:1}}
+.ob .card{position:relative;width:min(460px,100%);background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 30px 80px -20px rgba(17,24,39,.45);animation:obPop .6s cubic-bezier(.16,1,.3,1) both}
+@keyframes obPop{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+.ob .stage{position:relative;height:220px;overflow:hidden;background:linear-gradient(160deg,#fff7ee 0%,#eef8f2 50%,#edf3fe 100%)}
+.ob .stage>div{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transform:translateX(30px);transition:opacity .45s,transform .6s cubic-bezier(.16,1,.3,1)}
+.ob .stage>div.on{opacity:1;transform:none}
+.ob .stage>div.prev{transform:translateX(-30px)}
+.ob .body{padding:24px 28px 22px}
+.ob .k{font:700 11.5px/1 Pretendard,system-ui,sans-serif;letter-spacing:.04em;color:#3182f6}
+.ob h2{font-size:21px;font-weight:800;letter-spacing:-.03em;margin:8px 0 6px;color:#191f28}
+.ob p{font-size:14px;color:#4e5968;line-height:1.6;margin:0;min-height:4.8em}
+.ob .ft{display:flex;align-items:center;justify-content:space-between;margin-top:18px}
+.ob .dots{display:flex;gap:6px}
+.ob .dots i{width:7px;height:7px;border-radius:99px;background:#d1d6db;transition:width .35s cubic-bezier(.16,1,.3,1),background .3s}
+.ob .dots i.on{width:22px;background:#191f28}
+.ob .btns{display:flex;gap:6px}
+.ob button{font:700 14px/1 Pretendard,system-ui,sans-serif;border:0;border-radius:12px;padding:12px 16px;cursor:pointer}
+.ob .skip{background:transparent;color:#8b95a1}
+.ob .skip:hover{color:#191f28}
+.ob .nx{background:#191f28;color:#fff;min-width:96px;transition:transform .2s}
+.ob .nx:hover{transform:translateY(-1px)}
+/* step art */
+.ob .m1{display:flex;gap:10px}
+.ob .m1 .pn{width:108px;padding:10px;border-radius:16px;background:rgba(255,255,255,.75);box-shadow:0 10px 24px -14px rgba(17,24,39,.35);animation:fl 4s ease-in-out infinite;animation-delay:calc(var(--d)*.4s)}
+.ob .m1 .pn b{display:block;font-size:10.5px;font-weight:800;margin-bottom:7px;color:var(--c)}
+.ob .m1 .pn span{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.ob .m1 .pn img{width:100%;aspect-ratio:1;border-radius:22%;object-fit:cover;background:#fff;box-shadow:0 0 0 1px rgba(17,24,39,.05)}
+.ob .m1 .pn.hl{outline:2px solid var(--c);outline-offset:3px}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.ob .m2{width:280px;padding:16px;border-radius:18px;background:#fff;box-shadow:0 16px 36px -18px rgba(17,24,39,.4)}
+.ob .m2 .ttl{height:34px;border-radius:10px;background:#f2f4f6;display:flex;align-items:center;padding:0 11px;font-size:12.5px;color:#191f28;overflow:hidden;white-space:nowrap}
+.ob .m2 .ttl::after{content:"";width:1.5px;height:15px;background:#3182f6;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.ob .m2 .ch{display:flex;gap:6px;margin-top:10px}
+.ob .m2 .ch span{font-size:11px;font-weight:700;padding:5px 9px;border-radius:99px;background:#f2f4f6;color:#4e5968}
+.ob .m2 .ch span.r{background:#ffeceb;color:#e5484d}
+.ob .m2 .row{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.ob .m2 kbd{font:700 11px/1 ui-monospace,Menlo,monospace;padding:5px 7px;border-radius:6px;background:#f2f4f6;color:#4e5968;box-shadow:inset 0 -1px 0 #d1d6db}
+.ob .m2 .sv{font-size:12px;font-weight:700;color:#fff;background:#3182f6;padding:8px 14px;border-radius:10px}
+.ob .m3{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;max-width:380px}
+.ob .m3 span{font-size:12.5px;font-weight:700;padding:8px 12px;border-radius:99px;background:#fff;color:#8b95a1;box-shadow:0 6px 16px -10px rgba(17,24,39,.35);animation:st 4.8s infinite;animation-delay:calc(var(--d)*1.2s)}
+.ob .m3 em{font-style:normal;color:#c4cad1;font-size:12px}
+@keyframes st{0%,22%{background:#191f28;color:#fff;transform:translateY(-3px)}26%,100%{background:#fff;color:#8b95a1;transform:none}}
+.ob .m3 .team{flex-basis:100%;display:flex;justify-content:center;margin-top:14px}
+.ob .m3 .team i{width:28px;height:28px;border-radius:50%;margin-left:-8px;box-shadow:0 0 0 3px #fff;background:var(--c);display:grid;place-items:center;color:#fff;font:800 11px/1 Pretendard,system-ui,sans-serif;font-style:normal}
+@media(prefers-reduced-motion:reduce){.ob,.ob .card,.ob .m1 .pn,.ob .m3 span,.ob .m2 .ttl::after{animation:none}.ob .stage>div{transition:none}}
 </style>
 </head>
 <body>
 
 <section id="home">
  <span id="who" hidden></span>
- <a id="qaout" href="/api/qa/logout" hidden>로그아웃</a>
+ <div id="tb"><button id="qahelp" type="button">사용법</button><a id="qaout" href="/api/qa/logout" hidden>로그아웃</a></div>
  <div class="hwrap">
   <h1>이노하이 QA 관리 시트</h1>
   <p class="hp" id="hsum"></p>
@@ -872,6 +948,34 @@ $('del').addEventListener('click',async()=>{
 
 const resolveNames=async()=>{if(!user)return;const ids=[...new Set(items.map(i=>i.by).filter(Boolean))];if(!ids.length)return;try{const ps=await user.profiles(ids);ids.forEach(i=>names[i]=ps?.[i]?.name||'')}catch{}};
 
+/* ===== hero words, spotlight, onboarding ===== */
+(()=>{const h=document.querySelector('.hwrap h1');if(h){const ws=h.textContent.trim().split(' ');h.innerHTML=ws.map((w,i)=>`<span class="w" style="--w:${i}">${w}${i<ws.length-1?' ':''}</span>`).join('');document.querySelector('.hwrap').classList.add('hero-in')}})();
+$('folders').addEventListener('pointermove',e=>{const t=e.target.closest('.bt');if(!t)return;const r=t.getBoundingClientRect();t.style.setProperty('--mx',(e.clientX-r.left)+'px');t.style.setProperty('--my',(e.clientY-r.top)+'px')});
+const OB=[
+ {k:'1 / 3',t:'프로젝트를 고르세요',d:'기관별로 모아 둔 카드에서 프로젝트를 누르면 그 프로젝트의 이슈 시트가 열려요. 카드 아래 버튼으로 서비스 화면과 깃허브에 바로 갈 수 있어요.',
+  a:`<div class="m1"><div class="pn hl" style="--c:#d9690a;--d:0"><b>동국대학교</b><span><img src="img/logo-dgu.svg" alt=""><img src="img/icon-fish.svg" alt=""></span></div><div class="pn" style="--c:#00843f;--d:1"><b>사보원</b><span><img src="img/logo-lone.svg" alt=""><img src="img/logo-voice.svg" alt=""></span></div><div class="pn" style="--c:#2f74e6;--d:2"><b>외주용역</b><span><img src="img/logo-night.png" alt=""><img src="img/logo-golf.png" alt=""></span></div></div>`},
+ {k:'2 / 3',t:'발견한 문제를 바로 적으세요',d:'+ 이슈 등록 버튼이나 N 키로 열어요. 제목만 있어도 저장되고, 심각도·환경·재현 단계를 같이 적어 두면 고치는 사람이 편해요.',
+  a:`<div class="m2"><div class="ttl" id="obType"></div><div class="ch"><span class="r">높음</span><span>iOS 17</span><span>버그</span></div><div class="row"><kbd>N</kbd><span class="sv">저장</span></div></div>`},
+ {k:'3 / 3',t:'상태를 바꿔 가며 끝까지 챙기세요',d:'표에서 상태를 바로 바꿀 수 있어요. 기록은 팀원 모두에게 같이 보여서, 누가 무엇을 보고 있는지 한눈에 알 수 있어요.',
+  a:`<div class="m3"><span style="--d:0">대기</span><em>→</em><span style="--d:1">진행 중</span><em>→</em><span style="--d:2">수정 완료</span><em>→</em><span style="--d:3">재검증 통과</span><div class="team"><i style="--c:#f08a1c"></i><i style="--c:#00a35a"></i><i style="--c:#3b82f6"></i><i style="--c:#8b5cf6">+</i></div></div>`}];
+let obTyper;
+function openOnboard(){if(document.querySelector('.ob'))return;let n=0;const el=document.createElement('div');el.className='ob';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','QA 관리 시트 사용법');
+ el.innerHTML=`<div class="card"><div class="stage">${OB.map((o,i)=>`<div data-s="${i}">${o.a}</div>`).join('')}</div><div class="body"><div class="k"></div><h2></h2><p></p><div class="ft"><div class="dots">${OB.map(()=>'<i></i>').join('')}</div><div class="btns"><button class="skip" type="button">건너뛰기</button><button class="nx" type="button"></button></div></div></div></div>`;
+ document.body.appendChild(el);const prevFocus=document.activeElement;
+ const type=()=>{clearInterval(obTyper);const t=el.querySelector('#obType');if(!t)return;const str='로그인 버튼이 안 눌려요';let i=0;t.textContent='';obTyper=setInterval(()=>{t.textContent=str.slice(0,++i);if(i>=str.length)clearInterval(obTyper)},70)};
+ const show=i=>{n=i;const o=OB[i];el.querySelector('.k').textContent=o.k;el.querySelector('h2').textContent=o.t;el.querySelector('p').textContent=o.d;
+  el.querySelectorAll('.stage>div').forEach((d,j)=>{d.classList.toggle('on',j===i);d.classList.toggle('prev',j<i)});el.querySelectorAll('.dots i').forEach((d,j)=>d.classList.toggle('on',j===i));
+  el.querySelector('.nx').textContent=i===OB.length-1?'시작하기':'다음';if(i===1)type()};
+ const close=()=>{clearInterval(obTyper);store.set('qa.onboard.v1',1);el.classList.add('out');document.removeEventListener('keydown',kd);setTimeout(()=>{el.remove();prevFocus&&prevFocus.focus&&prevFocus.focus()},240)};
+ const kd=e=>{if(e.key==='Escape')close();else if(e.key==='ArrowRight'&&n<OB.length-1)show(n+1);else if(e.key==='ArrowLeft'&&n>0)show(n-1)};
+ document.addEventListener('keydown',kd);
+ el.querySelector('.nx').addEventListener('click',()=>n<OB.length-1?show(n+1):close());
+ el.querySelector('.skip').addEventListener('click',close);
+ el.addEventListener('click',e=>{if(e.target===el)close()});
+ el.querySelectorAll('.dots i').forEach((d,j)=>d.addEventListener('click',()=>show(j)));
+ show(0);el.querySelector('.nx').focus()}
+$('qahelp').addEventListener('click',openOnboard);
+if(!store.get('qa.onboard.v1')&&!new URLSearchParams(location.search).has('noob'))setTimeout(openOnboard,900);
 route();
 setInterval(()=>{if(sel)drawRows();else drawRecent()},60000);
 const tmo=setTimeout(()=>{if(!snap0)setSave('서버 응답이 늦습니다. 잠시 뒤 새로고침해 주세요.',1)},10000);
