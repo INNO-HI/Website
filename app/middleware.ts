@@ -63,13 +63,6 @@ body{min-height:100vh;display:grid;place-items:center;background:#fbfbfd;font:15
 @keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(6vmax,4vmax) scale(1.08)}100%{transform:translate(-4vmax,-3vmax) scale(.96)}}
 .grid{position:fixed;inset:0;z-index:-1;background-image:radial-gradient(rgba(25,31,40,.07) 1px,transparent 1px);background-size:22px 22px;-webkit-mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%)}
 .wrap{position:relative;width:min(400px,100%)}
-.chip{position:absolute;z-index:0;font-size:12.5px;font-weight:700;padding:8px 13px;border-radius:999px;background:rgba(255,255,255,.75);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 10px 30px -12px rgba(25,31,40,.28),0 0 0 1px rgba(255,255,255,.8);white-space:nowrap;animation:float 6s ease-in-out infinite;display:flex;align-items:center;gap:7px}
-.chip b{width:8px;height:8px;border-radius:50%;background:var(--c)}
-.c1{--c:#f08a1c;left:-118px;top:40px}
-.c2{--c:#3182f6;right:-128px;top:120px;animation-delay:-2s}
-.c3{--c:#00a35a;left:-96px;bottom:70px;animation-delay:-4s}
-@keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
-@media(max-width:720px){.chip{display:none}}
 form{position:relative;z-index:1;background:rgba(255,255,255,.78);backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4);border-radius:30px;padding:36px 30px 28px;box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 0 0 1px rgba(25,31,40,.05),0 30px 70px -30px rgba(25,31,40,.35);animation:rise .9s cubic-bezier(.16,1,.3,1) both}
 @keyframes rise{from{opacity:0;transform:translateY(24px) scale(.97);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
 .logo{display:block;height:20px;width:auto;margin-bottom:26px;opacity:.9}
@@ -106,13 +99,10 @@ form.shake{animation:rise .9s cubic-bezier(.16,1,.3,1) both,shake .45s .35s}
 .foot a:hover{color:#191f28}
 .lock{display:inline-flex;align-items:center;gap:5px}
 .lock svg{width:13px;height:13px}
-@media(prefers-reduced-motion:reduce){.bg i,.chip,form,form.shake,button.go::after{animation:none}}
+@media(prefers-reduced-motion:reduce){.bg i,form,form.shake,button.go::after{animation:none}}
 </style></head>
 <body><div class="bg" aria-hidden="true"><i></i><i></i><i></i></div><div class="grid" aria-hidden="true"></div>
 <div class="wrap">
-<span class="chip c1" aria-hidden="true"><b></b>이슈 등록됨</span>
-<span class="chip c2" aria-hidden="true"><b></b>진행 중</span>
-<span class="chip c3" aria-hidden="true"><b></b>재검증 통과</span>
 <form method="post" action="/api/qa/login" class="${e ? 'shake' : ''}" id="f">
 <img class="logo" src="/innohi-logo-dark.png" alt="INNO-HI">
 <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>팀 전용</span>
